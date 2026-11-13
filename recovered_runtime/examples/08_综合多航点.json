@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "mission_name": "综合多航点任务",
+  "waypoints": [
+    {
+      "id": 0,
+      "type": "takeoff",
+      "east": 0,
+      "north": 0
+    },
+    {
+      "id": 1,
+      "type": "waypoint",
+      "east": 150,
+      "north": 100
+    },
+    {
+      "id": 2,
+      "type": "waypoint",
+      "east": 300,
+      "north": 50
+    },
+    {
+      "id": 3,
+      "type": "waypoint",
+      "east": 250,
+      "north": 300
+    },
+    {
+      "id": 4,
+      "type": "waypoint",
+      "east": 100,
+      "north": 250
+    },
+    {
+      "id": 5,
+      "type": "landing",
+      "east": 350,
+      "north": 400
+    }
+  ]
+}

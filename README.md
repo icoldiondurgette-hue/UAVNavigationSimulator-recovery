@@ -1,9 +1,22 @@
 # 无人机地面站航向与航迹教学仿真系统 — 恢复工作区
 
-本仓库是恢复工作区，**不是可运行项目，不是原始 V1.0.0 仓库**。目前只保存历史软著源程序材料提取的 21 个文件或片段，供后续核对与重建。
+本仓库是恢复工作区，并非原始 V1.0.0 源码仓库。它保存历史软著源程序材料提取的 21 个文件或片段，以及从原 Portable 发布包提取的 Python 3.13 编译模块。
 
-`recovered_fragments/_manifest.txt` 记录每个片段的原文件和行号范围。`education/experiments.py` 末尾缺失，`ui/quiz_pages.py` 从原文件第 272 行开始；这两个文件不能单独编译。主界面、数据库、课程、题库、原测试以及构建配置尚缺失，不能启动或声称通过原有测试。
+`recovered_fragments/_manifest.txt` 记录每个片段的原文件和行号范围。`education/experiments.py` 末尾缺失，`ui/quiz_pages.py` 从原文件第 272 行开始；这两个源码片段不能单独编译。主界面、数据库、课程、题库的完整源码及原测试、构建配置尚未恢复。
 
-用户提供的 V1.0.0 Portable 发布包已在本机另行找到，未纳入本仓库。必须依据实际文件和说明书逐项恢复，并明确区分原代码、重建代码与无法证实的部分。历史 Git 提交记录未恢复。
+`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。它与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
 
 仓库目前设为私有，未经权利人确认请勿公开。原软件名称和 V1.0.0 属于原项目的描述，不表示本恢复工作区达到了该版本的完整性。
+
+## 运行与验证
+
+需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
+
+```powershell
+C:\Users\chen\.workbuddy\binaries\python\envs\uav-sim2\Scripts\python.exe recovered_runtime\main.pyc
+C:\Users\chen\.workbuddy\binaries\python\envs\uav-sim2\Scripts\python.exe -m pytest tests/ -q
+```
+
+恢复测试仅覆盖主窗口构造、基本航向和距离计算、课程与实验数量；不能替代原来的完整测试和 Windows 人工验收。原 Portable 发布包仍可使用，运行时须保留整个发布文件夹及 `_internal`。
+
+`tools/recover_bytecode.py` 可以在匹配的 Python 3.13 和 PyInstaller 环境下从原 EXE 重新提取编译模块；它不会恢复源码。

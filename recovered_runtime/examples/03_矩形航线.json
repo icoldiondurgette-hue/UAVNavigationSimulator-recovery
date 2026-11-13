@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "mission_name": "矩形航线",
+  "waypoints": [
+    {
+      "id": 0,
+      "type": "takeoff",
+      "east": 0,
+      "north": 0
+    },
+    {
+      "id": 1,
+      "type": "waypoint",
+      "east": 300,
+      "north": 0
+    },
+    {
+      "id": 2,
+      "type": "waypoint",
+      "east": 300,
+      "north": 200
+    },
+    {
+      "id": 3,
+      "type": "waypoint",
+      "east": 0,
+      "north": 200
+    },
+    {
+      "id": 4,
+      "type": "landing",
+      "east": 0,
+      "north": 0
+    }
+  ]
+}

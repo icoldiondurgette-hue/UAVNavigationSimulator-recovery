@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "mission_name": "顺风任务",
+  "waypoints": [
+    {
+      "id": 0,
+      "type": "takeoff",
+      "east": 0,
+      "north": 0
+    },
+    {
+      "id": 1,
+      "type": "landing",
+      "east": 0,
+      "north": 500
+    }
+  ]
+}
