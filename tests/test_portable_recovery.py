@@ -38,6 +38,36 @@ def test_navigation_and_teaching_data(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_navigation_modules_are_editable_sources():
+    for name in ("heading", "distance"):
+        assert (RUNTIME / "algorithms" / f"{name}.py").is_file()
+
+
+def test_editable_source_bytecode_structure_matches_original_release():
+    import marshal
+    import types
+
+    def signature(code):
+        values = []
+        for index, value in enumerate(code.co_consts):
+            if isinstance(value, types.CodeType):
+                values.append(signature(value))
+            elif index == 0 and isinstance(value, str):
+                values.append('<possible-docstring>')
+            else:
+                values.append(value)
+        return (code.co_name, code.co_code, code.co_names, code.co_varnames,
+                code.co_argcount, code.co_kwonlyargcount, tuple(values))
+
+    sources = sorted(RUNTIME.rglob('*.py'))
+    assert len(sources) >= 14
+    for source in sources:
+        binary = source.with_suffix('.pyc')
+        compiled = compile(source.read_text(encoding='utf-8'), str(source), 'exec')
+        original = marshal.loads(binary.read_bytes()[16:])
+        assert signature(compiled) == signature(original), str(source)
+
+
 def test_original_entrypoint_starts_offscreen(tmp_path):
     env = os.environ.copy()
     env.update(QT_QPA_PLATFORM="offscreen", APPDATA=str(tmp_path), LOCALAPPDATA=str(tmp_path), PYTHONPATH=str(RUNTIME))

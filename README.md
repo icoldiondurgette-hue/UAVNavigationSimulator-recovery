@@ -4,7 +4,7 @@
 
 `recovered_fragments/_manifest.txt` 记录每个片段的原文件和行号范围。`education/experiments.py` 末尾缺失，`ui/quiz_pages.py` 从原文件第 272 行开始；这两个源码片段不能单独编译。主界面、数据库、课程、题库的完整源码及原测试、构建配置尚未恢复。
 
-`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。它与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
+`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。其旁的 14 个 `.py` 文件来自源码材料提取片段，在 Python 3.13 下经过递归字节码结构比对（忽略可能的文档字符串），与相应发布包模块一致；这不能证明注释、原文件内容逐字一致。其余模块仍使用编译代码。该混合运行目录与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
 
 仓库目前设为私有，未经权利人确认请勿公开。原软件名称和 V1.0.0 属于原项目的描述，不表示本恢复工作区达到了该版本的完整性。
 
@@ -17,6 +17,6 @@ C:\Users\chen\.workbuddy\binaries\python\envs\uav-sim2\Scripts\python.exe recove
 C:\Users\chen\.workbuddy\binaries\python\envs\uav-sim2\Scripts\python.exe -m pytest tests/ -q
 ```
 
-恢复测试仅覆盖主窗口构造、基本航向和距离计算、课程与实验数量；不能替代原来的完整测试和 Windows 人工验收。原 Portable 发布包仍可使用，运行时须保留整个发布文件夹及 `_internal`。
+恢复测试覆盖主窗口构造、九个页面入口、航点与双模式仿真、练习答错及错题和学习记录、模拟考试、基本航向和距离计算、课程与实验数量；测试使用独立临时数据目录。这些测试不能替代原来的完整测试和 Windows 人工验收。原 Portable 发布包仍可使用，运行时须保留整个发布文件夹及 `_internal`。
 
 `tools/recover_bytecode.py` 可以在匹配的 Python 3.13 和 PyInstaller 环境下从原 EXE 重新提取编译模块；它不会恢复源码。
