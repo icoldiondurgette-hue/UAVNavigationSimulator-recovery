@@ -4,9 +4,11 @@
 
 `recovered_fragments/_manifest.txt` 记录每个片段的原文件和行号范围。`education/experiments.py` 末尾缺失，`ui/quiz_pages.py` 从原文件第 272 行开始；这两个源码片段不能单独编译。主界面、数据库、课程、题库的完整源码及原测试、构建配置尚未恢复。
 
-`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。其旁的 19 个 `.py` 文件来自源码材料提取片段，在 Python 3.13 下经过递归字节码结构比对（忽略可能的文档字符串），与相应发布包模块一致；这不能证明注释、原文件内容逐字一致。`education/experiments.py`、`education/lessons.py`、`education/lesson_content.py`、`education/questions.py`、`education/teaching_utils.py`、`ui/map_view.py`、`ui/aircraft_item.py` 和固定题库数据根据发布包重建，并通过部分行为对照测试；它们不是原文件逐字恢复。其余模块仍使用编译代码。该混合运行目录与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
+`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。其旁的 19 个 `.py` 文件来自源码材料提取片段，在 Python 3.13 下经过递归字节码结构比对（忽略可能的文档字符串），与相应发布包模块一致；这不能证明注释、原文件内容逐字一致。`database/sqlite_manager.py`、`education/experiments.py`、`education/lessons.py`、`education/lesson_content.py`、`education/questions.py`、`education/question_generator.py`、`education/teaching_utils.py`、`ui/map_view.py`、`ui/aircraft_item.py` 和固定题库数据根据发布包重建，并通过部分行为对照测试；它们不是原文件逐字恢复。其余模块仍使用编译代码。该混合运行目录与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
 
 仓库目前设为私有，未经权利人确认请勿公开。原软件名称和 V1.0.0 属于原项目的描述，不表示本恢复工作区达到了该版本的完整性。
+
+航迹画布 `ui/map_scene.py` 及其轨迹、航线辅助模块均依据发布包重建并已接入；静态图元和主要航点、航线、速度矢量行为通过部分对照测试。这些文件不是原始源码逐字副本，也不代表画布的所有交互均已完成验收。
 
 ## 运行与验证
 
