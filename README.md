@@ -4,7 +4,7 @@
 
 `recovered_fragments/_manifest.txt` 记录每个片段的原文件和行号范围。`education/experiments.py` 末尾缺失，`ui/quiz_pages.py` 从原文件第 272 行开始；这两个源码片段不能单独编译。主界面、数据库、课程、题库的完整源码及原测试、构建配置尚未恢复。
 
-`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。其旁的 19 个 `.py` 文件来自源码材料提取片段，在 Python 3.13 下经过递归字节码结构比对（忽略可能的文档字符串），与相应发布包模块一致；这不能证明注释、原文件内容逐字一致。`education/experiments.py`、`education/lessons.py`、`education/lesson_content.py`、`education/questions.py` 和固定题库数据根据发布包重建，并通过 8 个实验、七章课程及 44 道固定题逐字段对照；它们不是原文件逐字恢复。其余模块仍使用编译代码。该混合运行目录与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
+`recovered_runtime/` 内的 `.pyc` 是从原 EXE 提取的编译代码，不是可编辑源码。其旁的 19 个 `.py` 文件来自源码材料提取片段，在 Python 3.13 下经过递归字节码结构比对（忽略可能的文档字符串），与相应发布包模块一致；这不能证明注释、原文件内容逐字一致。`education/experiments.py`、`education/lessons.py`、`education/lesson_content.py`、`education/questions.py`、`education/teaching_utils.py` 和固定题库数据根据发布包重建，并通过实验、课程、固定题和演示计算的对照测试；它们不是原文件逐字恢复。其余模块仍使用编译代码。该混合运行目录与原发布包的 8 个示例任务可在兼容环境下运行。历史 Git 提交记录未恢复。
 
 仓库目前设为私有，未经权利人确认请勿公开。原软件名称和 V1.0.0 属于原项目的描述，不表示本恢复工作区达到了该版本的完整性。
 

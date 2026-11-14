@@ -62,7 +62,7 @@ def test_editable_source_bytecode_structure_matches_original_release():
     # Reconstructed data modules have independent behavioral parity tests;
     # unlike source fragments, their bytecode structure is not expected to match.
     sources = [p for p in sorted(RUNTIME.rglob('*.py'))
-               if p.relative_to(RUNTIME).as_posix() not in {'education/experiments.py', 'education/lessons.py', 'education/lesson_content.py', 'education/questions.py', 'education/question_bank_data.py'}]
+               if p.relative_to(RUNTIME).as_posix() not in {'education/experiments.py', 'education/lessons.py', 'education/lesson_content.py', 'education/questions.py', 'education/question_bank_data.py', 'education/teaching_utils.py'}]
     assert len(sources) >= 19
     for source in sources:
         binary = source.with_suffix('.pyc')
