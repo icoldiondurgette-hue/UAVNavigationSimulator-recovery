@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QApplication
 from education.experiments import EXPERIMENTS
 from types import SimpleNamespace
 from ui.experiments_page import ExperimentsPage as Recovered
+from ui.experiment_steps import ExperimentStepsMixin
 import importlib.machinery, importlib.util, sys
 name='ui._original_experiments_page';loader=importlib.machinery.SourcelessFileLoader(name,'ui/experiments_page.pyc')
 spec=importlib.util.spec_from_loader(name,loader);old=importlib.util.module_from_spec(spec);sys.modules[name]=old;loader.exec_module(old)
@@ -34,7 +35,12 @@ def exercise(cls):
             p._on_action_clicked();out.append(snapshot(p));p._next_step();out.append(snapshot(p))
         p._prev_step();out.append(snapshot(p));p._go_to_list();out.append(snapshot(p))
     p._on_start_experiment(1);p._current_step=2;p._update_step_display()
-    p.set_simulator(SimpleNamespace(finished=True,aircraft=None,trajectory=[]))
+    sim = SimpleNamespace(finished=True,aircraft=None,trajectory=[])
+    if isinstance(p, Recovered):
+        # Compare the step mixin itself; session binding is covered by integration tests.
+        ExperimentStepsMixin.set_simulator(p, sim)
+    else:
+        p.set_simulator(sim)
     p._on_action_clicked();out.append((snapshot(p),p.result_browser.toPlainText()))
     p._on_start_experiment(-1);out.append(snapshot(p))
     return out,emitted

@@ -24,6 +24,8 @@ class ExperimentsPage(ExperimentStepsMixin, QWidget):
             self._simulator = None
             return
         if not hasattr(simulator, '_teaching_experiment_token'):
+            if not self._accept_experiment_simulator:
+                return
             simulator._teaching_experiment_token = self._experiment_session_token
         if simulator._teaching_experiment_token is self._experiment_session_token:
             super().set_simulator(simulator)
@@ -33,7 +35,11 @@ class ExperimentsPage(ExperimentStepsMixin, QWidget):
         step = exp.steps[self._current_step] if exp and self._current_step < len(exp.steps) else None
         super()._on_action_clicked()
         if step and step.action == 'run_sim':
-            self.experiment_run_requested.emit()
+            self._accept_experiment_simulator = True
+            try:
+                self.experiment_run_requested.emit()
+            finally:
+                self._accept_experiment_simulator = False
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -46,6 +52,7 @@ class ExperimentsPage(ExperimentStepsMixin, QWidget):
         self._current_step = 0
         self._simulator = None
         self._experiment_session_token = object()
+        self._accept_experiment_simulator = False
         self._stack = QStackedWidget()
         self._stack.addWidget(self._build_list_page())
         self._stack.addWidget(self._build_detail_page())
