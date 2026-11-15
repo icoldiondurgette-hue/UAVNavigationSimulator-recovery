@@ -52,3 +52,31 @@ def test_packaged_recovery_starts_in_isolated_user_directory(tmp_path):
         if process.poll() is None:
             process.terminate()
         process.wait(timeout=10)
+
+
+def test_packaged_recovery_does_not_need_python_environment(tmp_path):
+    exe = os.environ.get('UAV_RECOVERY_EXE')
+    if not exe:
+        pytest.skip('Set UAV_RECOVERY_EXE to a freshly built recovery executable')
+    if os.name != 'nt':
+        pytest.skip('The recovery executable is a Windows build')
+    env = {k: v for k, v in os.environ.items()
+           if not k.upper().startswith(('PYTHON', 'QT_'))}
+    env.update(APPDATA=str(tmp_path), LOCALAPPDATA=str(tmp_path),
+               PATH=str(Path(os.environ['SYSTEMROOT']) / 'System32'), QT_QPA_PLATFORM='offscreen')
+    process = subprocess.Popen([exe], env=env, cwd=str(Path(exe).parent),
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    log = tmp_path / 'UAVNavigationSimulator' / 'logs' / 'uav_simulator.log'
+    try:
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline and process.poll() is None:
+            if log.exists() and 'Application started' in log.read_text(encoding='utf-8'):
+                break
+            time.sleep(0.1)
+        assert process.poll() is None, f'process exited with {process.returncode}'
+        assert log.exists() and 'Application started' in log.read_text(encoding='utf-8')
+        assert not (log.parent / 'startup_error.log').exists()
+    finally:
+        if process.poll() is None:
+            process.terminate()
+        process.wait(timeout=10)
