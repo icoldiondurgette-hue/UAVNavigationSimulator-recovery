@@ -14,6 +14,20 @@ class ExperimentsPage(ExperimentStepsMixin, QWidget):
     experiment_load_requested = Signal(dict)
     experiment_run_requested = Signal()
 
+    def _on_start_experiment(self, exp_id):
+        self._simulator = None
+        self._experiment_session_token = object()
+        super()._on_start_experiment(exp_id)
+
+    def set_simulator(self, simulator):
+        if simulator is None:
+            self._simulator = None
+            return
+        if not hasattr(simulator, '_teaching_experiment_token'):
+            simulator._teaching_experiment_token = self._experiment_session_token
+        if simulator._teaching_experiment_token is self._experiment_session_token:
+            super().set_simulator(simulator)
+
     def _on_action_clicked(self):
         exp = get_experiment(self._current_exp_id)
         step = exp.steps[self._current_step] if exp and self._current_step < len(exp.steps) else None
@@ -31,6 +45,7 @@ class ExperimentsPage(ExperimentStepsMixin, QWidget):
         self._current_exp_id = -1
         self._current_step = 0
         self._simulator = None
+        self._experiment_session_token = object()
         self._stack = QStackedWidget()
         self._stack.addWidget(self._build_list_page())
         self._stack.addWidget(self._build_detail_page())
