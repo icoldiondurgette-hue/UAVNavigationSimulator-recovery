@@ -5,13 +5,21 @@ from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QProgressBar,
                                QPushButton, QScrollArea, QStackedWidget, QTextBrowser,
                                QVBoxLayout, QWidget)
 
-from education.experiments import get_all_experiments
+from education.experiments import get_all_experiments, get_experiment
 from .experiment_card import CARD_STYLE, ExperimentCard
 from .experiment_steps import ExperimentStepsMixin
 
 
 class ExperimentsPage(ExperimentStepsMixin, QWidget):
     experiment_load_requested = Signal(dict)
+    experiment_run_requested = Signal()
+
+    def _on_action_clicked(self):
+        exp = get_experiment(self._current_exp_id)
+        step = exp.steps[self._current_step] if exp and self._current_step < len(exp.steps) else None
+        super()._on_action_clicked()
+        if step and step.action == 'run_sim':
+            self.experiment_run_requested.emit()
 
     def __init__(self, parent=None):
         super().__init__(parent)

@@ -23,6 +23,7 @@ class MainWindow(_release.MainWindow):
     def __init__(self):
         super().__init__()
         self._wrong_book_page.retry_requested.connect(self._start_wrong_review)
+        self._exp_page.experiment_run_requested.connect(self._on_start_sim)
 
     def _start_wrong_review(self, row_id, question_data):
         self._practice_page.start_wrong_review(row_id, question_data)

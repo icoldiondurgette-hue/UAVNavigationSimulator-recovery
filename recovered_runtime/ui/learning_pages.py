@@ -83,6 +83,16 @@ class ExamPage(QWidget):
         self.result = QTextBrowser()
         self.result.hide()
         layout.addWidget(self.result)
+        self.btn_retry_exam = QPushButton('重新考试')
+        self.btn_retry_exam.clicked.connect(self._return_to_exam_config)
+        self.btn_retry_exam.hide()
+        layout.addWidget(self.btn_retry_exam)
+
+    def _return_to_exam_config(self):
+        self.result.hide()
+        self.btn_retry_exam.hide()
+        self.exam_w.hide()
+        self.cfg_stack.show()
 
     def _build_config(self):
         w = QWidget()
@@ -106,6 +116,7 @@ class ExamPage(QWidget):
         return w
 
     def _start_exam(self):
+        self._timer.stop()
         count = int(self.cmb_count.currentText())
         time_str = self.cmb_time.currentText()
         time_limit = 0 if "不限" in time_str else int(time_str.replace("分钟", ""))
@@ -123,10 +134,15 @@ class ExamPage(QWidget):
         self.cfg_stack.hide()
         self.exam_w.show()
         self.result.hide()
+        self.btn_retry_exam.hide()
 
         if time_limit > 0:
             self._remaining = time_limit * 60
+            self.lbl_timer.setText(f'⏱ {time_limit:02d}:00')
             self._timer.start(1000)
+        else:
+            self._remaining = 0
+            self.lbl_timer.setText('不限时')
         self._show_question(0)
 
     def _tick(self):
@@ -191,6 +207,8 @@ class ExamPage(QWidget):
         self._exam.submit_answer(self._exam.current_index, ans)
 
     def _submit_exam(self):
+        if self._graded:
+            return
         self._save_current()
         self._timer.stop()
         if not self._graded:
@@ -218,6 +236,7 @@ class ExamPage(QWidget):
             html += f"<p>{k}: <span style='color:{c}'>{v}%</span></p>"
         self.result.setHtml(html)
         self.exam_w.hide()
+        self.btn_retry_exam.show()
 
 
 class WrongBookPage(QWidget):

@@ -10,11 +10,11 @@
 
 航迹画布 `ui/map_scene.py` 及其轨迹、航线辅助模块均依据发布包重建并已接入；静态图元和主要航点、航线、速度矢量行为通过部分对照测试。这些文件不是原始源码逐字副本，也不代表画布的所有交互均已完成验收。
 
-教学实验页面 `ui/experiments_page.py`、卡片 `ui/experiment_card.py` 和步骤控制 `ui/experiment_steps.py` 均根据发布包重建并已接入；页面布局和实验步骤通过部分对照测试，不是原始源码逐字副本。
+教学实验页面 `ui/experiments_page.py`、卡片 `ui/experiment_card.py` 和步骤控制 `ui/experiment_steps.py` 均根据发布包重建并已接入；“运行仿真”步骤会加载并启动仿真，“加载参数”只加载。页面布局和实验步骤通过部分对照测试，不是原始源码逐字副本。
 
 知识教学页面 `ui/education_page.py`、交互演示控制 `ui/education_demo.py` 和课程树及章节卡片控制 `ui/education_content.py` 已根据发布包重建并接入；七章内容和交互面板通过部分对照测试，并非原始源码逐字副本。
 
-`ui/learning_pages.py` 中的考试、错题本与学习记录类，以及 `ui/practice_methods.py` 中的部分练习答题方法来自保留的源码片段。考试题目切换和错题本刷新方法已修复，其他原方法的字节码结构与发布包对照一致；练习页面的恢复实现还修复了选择残留并接入错题复习。点击错题后进入答题页面，答对才标记掌握；错题再次出现时会重新进入错题本，不修改数据库结构。练习页面布局与初始化根据发布包重建并接入；运行不再依赖 `ui/quiz_pages.pyc`，但对照测试仍需该文件。
+`ui/learning_pages.py` 中的考试、错题本与学习记录类，以及 `ui/practice_methods.py` 中的部分练习答题方法来自保留的源码片段。考试切题、空答案、交卷和重考流程及错题本刷新方法已修复；练习页面的恢复实现还修复了选择残留并接入错题复习。点击错题后进入答题页面，答对才标记掌握；错题再次出现时会重新进入错题本，不修改数据库结构。练习页面布局与初始化根据发布包重建并接入；运行不再依赖 `ui/quiz_pages.pyc`，但对照测试仍需该文件。
 
 练习首页统计与专项切换 `ui/practice_home.py` 根据发布包重建。原固定题库中“多航点”类别没有题目；当前源码在该类别无题时关联原“综合”类别的一道独立多航点题（fixed_037），不修改题库，其练习记录仍按原类别“综合”统计。该专项目前只有一道可独立使用的题目；若该题也不存在则提示并保留当前状态。
 
@@ -22,7 +22,7 @@
 
 ## 运行与验证
 
-本机最近一次验收包位于同级目录 `../UAVNavigationSimulator_exam_checked/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该包仍依赖随包提供的主窗口编译文件；考试完成后重新考试的入口尚待恢复。
+本机最近一次验收包位于同级目录 `../UAVNavigationSimulator_workflow_checked/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该包仍依赖随包提供的主窗口编译文件。
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
 

@@ -30,7 +30,7 @@ for name in ('ExamPage','WrongBookPage','LearningRecordsPage'):
     assert methods
     for n in methods:
         # Intentional behavior fixes have separate integration tests.
-        if (name, n) in (('ExamPage', '_show_question'), ('ExamPage', '_save_current'), ('WrongBookPage', 'refresh')): continue
+        if (name, n) in (('ExamPage', '__init__'), ('ExamPage', '_start_exam'), ('ExamPage', '_submit_exam'), ('ExamPage', '_show_question'), ('ExamPage', '_save_current'), ('WrongBookPage', 'refresh')): continue
         assert signature(getattr(old,n).__code__)==signature(getattr(new,n).__code__), (name,n)
 '''
     result=subprocess.run([sys.executable,'-c',code],cwd=RUNTIME,env=env,capture_output=True,text=True,encoding='utf-8',timeout=30)
