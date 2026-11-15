@@ -151,11 +151,13 @@ class ExamPage(QWidget):
         else:
             self.num_input.hide(); self.opt_w.show()
             opts = q.options or ["对", "错"]
+            self.opt_group.setExclusive(False)
             for i, rb in enumerate(self.opts):
                 rb.setText(opts[i] if i < len(opts) else "")
                 rb.setVisible(i < len(opts))
                 rb.setAutoExclusive(True)
                 rb.setChecked(False)
+            self.opt_group.setExclusive(True)
 
         # 恢复已答
         prev = self._exam.answers[idx]

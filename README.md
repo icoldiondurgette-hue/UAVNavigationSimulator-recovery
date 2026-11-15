@@ -14,7 +14,7 @@
 
 知识教学页面 `ui/education_page.py`、交互演示控制 `ui/education_demo.py` 和课程树及章节卡片控制 `ui/education_content.py` 已根据发布包重建并接入；七章内容和交互面板通过部分对照测试，并非原始源码逐字副本。
 
-`ui/learning_pages.py` 中的考试、错题本与学习记录类，以及 `ui/practice_methods.py` 中的部分练习答题方法来自保留的源码片段，其方法字节码结构与发布包对照一致。练习页面布局与初始化根据发布包重建并接入；运行不再依赖 `ui/quiz_pages.pyc`，但对照测试仍需该文件。
+`ui/learning_pages.py` 中的考试、错题本与学习记录类，以及 `ui/practice_methods.py` 中的部分练习答题方法来自保留的源码片段。除考试题目切换方法为修复单选题答案残留而改动外，其余方法字节码结构与发布包对照一致。练习页面布局与初始化根据发布包重建并接入；运行不再依赖 `ui/quiz_pages.pyc`，但对照测试仍需该文件。
 
 练习首页统计与专项切换 `ui/practice_home.py` 根据发布包重建。原固定题库中“多航点”类别没有题目；恢复版针对空类别增加提示并保留当前状态，避免异常，但没有增加题目，该专项训练内容仍未恢复。
 
@@ -22,7 +22,7 @@
 
 ## 运行与验证
 
-本机最新验收包位于 `dist_recovery_checked/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。原 `dist_recovery/` 包保留未覆盖。该版本目前仍依赖随包提供的主窗口编译文件；“多航点”专项暂无题目，界面会给出提示。
+本机最新验收包位于 `dist_recovery_exam/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该版本目前仍依赖随包提供的主窗口编译文件；“多航点”专项暂无题目，界面会给出提示。
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
 

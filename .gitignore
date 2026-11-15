@@ -5,3 +5,4 @@ __pycache__/
 *.log
 /dist_recovery/
 /dist_recovery_checked/
+/dist_recovery_exam/

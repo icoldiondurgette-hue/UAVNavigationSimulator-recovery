@@ -28,7 +28,11 @@ for name in ('ExamPage','WrongBookPage','LearningRecordsPage'):
     old,new=getattr(original,name),getattr(recovered,name)
     methods=[n for n,v in vars(old).items() if inspect.isfunction(v)]
     assert methods
-    for n in methods: assert signature(getattr(old,n).__code__)==signature(getattr(new,n).__code__), (name,n)
+    for n in methods:
+        # The navigation method deliberately fixes stale radio-button selection;
+        # its behavior is covered by test_exam_choice_navigation.py instead.
+        if (name, n) == ('ExamPage', '_show_question'): continue
+        assert signature(getattr(old,n).__code__)==signature(getattr(new,n).__code__), (name,n)
 '''
     result=subprocess.run([sys.executable,'-c',code],cwd=RUNTIME,env=env,capture_output=True,text=True,encoding='utf-8',timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr
