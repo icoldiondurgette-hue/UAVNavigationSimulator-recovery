@@ -24,6 +24,8 @@
 
 本机最近一次验收包位于同级目录 `../UAVNavigationSimulator_experiment_checked/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该包仍依赖随包提供的主窗口编译文件，并包含实验结果按本次实验关联的修复。
 
+同级目录另有 `UAVNavigationSimulator_RECOVERY_便携版.zip`，可作为完整文件夹的分享副本；该压缩包不存储在此 Git 仓库中。2026-11-15 解压后逐文件比较 SHA-256，350 个文件与上述发布目录一致，并对解压副本运行构建及隔离启动检查，5 项通过。此项验证仍在本机完成，不等于跨电脑验证。
+
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
 
 ```powershell
