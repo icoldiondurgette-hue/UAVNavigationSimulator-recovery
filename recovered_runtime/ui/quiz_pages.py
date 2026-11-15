@@ -1,8 +1,8 @@
 """Learning and practice pages reconstructed from source fragments and release."""
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QStackedWidget, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QMessageBox, QStackedWidget, QVBoxLayout, QWidget
 from education.question_generator import QuestionGenerator
-from education.questions import FIXED_QUESTIONS, Question
+from education.questions import FIXED_QUESTIONS, KnowledgeType, Question
 from .learning_pages import DARK, ExamPage, WrongBookPage, LearningRecordsPage
 from .practice_methods import PracticeMethodsMixin
 from .practice_home import PracticeHomeMixin
@@ -33,3 +33,22 @@ class PracticePage(PracticeHomeMixin, PracticeLayoutMixin, PracticeMethodsMixin,
         self.view_stack.addWidget(self.training_workspace)
         layout.addWidget(self.view_stack, 1)
         self._refresh_learning_home()
+
+    def _category_available(self, kt):
+        return (kt is None or any(q.knowledge_type == kt for q in self._qs)
+                or any(item['knowledge_type'] == kt.value for item in FIXED_QUESTIONS))
+
+    def _start_training(self, kt):
+        if not self._category_available(kt):
+            QMessageBox.warning(self, '提示', '该专项暂无题目，请选择其他知识点。')
+            return
+        super()._start_training(kt)
+
+    def _on_filter(self, kt):
+        if not self._category_available(kt):
+            selected = self._filter_kt or KnowledgeType.HEADING
+            for index, button in enumerate(self.btn_grp):
+                button.setChecked(list(KnowledgeType)[index] == selected)
+            QMessageBox.warning(self, '提示', '该专项暂无题目，请选择其他知识点。')
+            return
+        super()._on_filter(kt)
