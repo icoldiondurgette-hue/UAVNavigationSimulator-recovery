@@ -14,6 +14,8 @@
 
 知识教学页面 `ui/education_page.py`、交互演示控制 `ui/education_demo.py` 和课程树及章节卡片控制 `ui/education_content.py` 已根据发布包重建并接入；七章内容和交互面板通过部分对照测试，并非原始源码逐字副本。
 
+`ui/learning_pages.py` 中的考试、错题本与学习记录类来自保留的源码片段，其方法字节码结构与发布包对照一致，并已通过临时桥接模块接入。桥接仍依赖 `ui/quiz_pages.pyc` 提供未完整恢复的练习页面，不能删除该编译文件。
+
 ## 运行与验证
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
