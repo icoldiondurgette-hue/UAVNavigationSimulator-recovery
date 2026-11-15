@@ -31,6 +31,22 @@ C:\Users\chen\.workbuddy\binaries\python\envs\uav-sim2\Scripts\python.exe recove
 C:\Users\chen\.workbuddy\binaries\python\envs\uav-sim2\Scripts\python.exe -m pytest tests/ -q
 ```
 
+### 从仓库构建恢复包
+
+已验证环境为 Windows 11 64 位、Python 3.13.14、PySide6 6.11.1、NumPy 2.5.2、PyInstaller 6.22.0、pytest 9.1.1。`.pyc` 编译模块需要兼容的 Python 3.13；这些版本记录的是本机实测组合，并非其他组合的兼容性承诺。
+
+在仓库根目录、已安装上述依赖的 Python 环境中执行（`dist_rebuild` 须为新目录，避免覆盖已有包）：
+
+```powershell
+if ((Test-Path -LiteralPath 'dist_rebuild') -or (Test-Path -LiteralPath 'build_rebuild')) { throw '构建目标已存在，请先指定新的目录名。' }
+$env:UAV_RECOVERY_CONSOLE = '0'
+python -m PyInstaller --noconfirm --distpath dist_rebuild --workpath build_rebuild build_recovery.spec
+$env:UAV_RECOVERY_EXE = (Resolve-Path 'dist_rebuild\UAVNavigationSimulator_RECOVERY\UAVNavigationSimulator_RECOVERY.exe').Path
+python -m pytest tests -q
+```
+
+2026-11-15 曾从提交 `1fbde52591fa74f664f0e11d2f3bb50f482bf14c` 的临时干净本地克隆重建，并对新包执行全部恢复测试，结果为 58 项通过。GitHub `main` 当时指向同一提交；该检查没有在另一台计算机或全新安装的依赖环境中进行。
+
 恢复测试覆盖主窗口构造、九个页面入口、航点与双模式仿真、练习答错及错题和学习记录、模拟考试、基本航向和距离计算、课程与实验数量；测试使用独立临时数据目录。这些测试不能替代原来的完整测试和 Windows 人工验收。原 Portable 发布包仍可使用，运行时须保留整个发布文件夹及 `_internal`。
 
 `tools/recover_bytecode.py` 可以在匹配的 Python 3.13 和 PyInstaller 环境下从原 EXE 重新提取编译模块；它不会恢复源码。
