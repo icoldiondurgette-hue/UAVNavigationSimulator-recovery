@@ -12,6 +12,8 @@
 
 教学实验页面 `ui/experiments_page.py`、卡片 `ui/experiment_card.py` 和步骤控制 `ui/experiment_steps.py` 均根据发布包重建并已接入；页面布局和实验步骤通过部分对照测试，不是原始源码逐字副本。
 
+知识教学页面 `ui/education_page.py`、交互演示控制 `ui/education_demo.py` 和课程树及章节卡片控制 `ui/education_content.py` 已根据发布包重建并接入；七章内容和交互面板通过部分对照测试，并非原始源码逐字副本。
+
 ## 运行与验证
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
