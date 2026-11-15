@@ -19,6 +19,8 @@ app=QApplication([]);messages=[]
 QMessageBox.warning=lambda parent,title,text: messages.append((title,text))
 p=PracticePage();p.show();app.processEvents()
 assert not any(q['knowledge_type']==KnowledgeType.WAYPOINT.value for q in FIXED_QUESTIONS)
+# Simulate the fallback question also being unavailable, without changing disk data.
+FIXED_QUESTIONS[:]=[q for q in FIXED_QUESTIONS if q['id']!='fixed_037']
 before=(p.view_stack.currentWidget(),p._current_q.id,p._filter_kt)
 p.category_buttons[KnowledgeType.WAYPOINT].click();app.processEvents()
 assert messages and '暂无' in messages[-1][1]

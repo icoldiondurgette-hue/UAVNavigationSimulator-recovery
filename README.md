@@ -16,13 +16,13 @@
 
 `ui/learning_pages.py` 中的考试、错题本与学习记录类，以及 `ui/practice_methods.py` 中的部分练习答题方法来自保留的源码片段。考试题目切换和错题本刷新方法已修复，其他原方法的字节码结构与发布包对照一致；练习页面的恢复实现还修复了选择残留并接入错题复习。点击错题后进入答题页面，答对才标记掌握；错题再次出现时会重新进入错题本，不修改数据库结构。练习页面布局与初始化根据发布包重建并接入；运行不再依赖 `ui/quiz_pages.pyc`，但对照测试仍需该文件。
 
-练习首页统计与专项切换 `ui/practice_home.py` 根据发布包重建。原固定题库中“多航点”类别没有题目；恢复版针对空类别增加提示并保留当前状态，避免异常，但没有增加题目，该专项训练内容仍未恢复。
+练习首页统计与专项切换 `ui/practice_home.py` 根据发布包重建。原固定题库中“多航点”类别没有题目；当前源码在该类别无题时关联原“综合”类别的一道独立多航点题（fixed_037），不修改题库，其练习记录仍按原类别“综合”统计。该专项目前只有一道可独立使用的题目；若该题也不存在则提示并保留当前状态。
 
 主窗口航点管理 `ui/main_waypoints.py`、属性编辑 `ui/main_waypoint_edit.py`、仿真控制 `ui/main_sim_controls.py` 和仿真刷新 `ui/main_sim_tick.py` 已单独重建并进行部分对照，但未接入。`ui/main_window.py` 是运行桥接，修正了保存已有任务时重复弹出另存为的问题；完整主窗口仍需 `ui/main_window.pyc`。
 
 ## 运行与验证
 
-本机最新验收包位于 `dist_recovery_learning/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该版本目前仍依赖随包提供的主窗口编译文件；“多航点”专项暂无题目，界面会给出提示。
+本机最近一次验收包位于 `dist_recovery_waypoint/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该包仍依赖随包提供的主窗口编译文件。
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
 

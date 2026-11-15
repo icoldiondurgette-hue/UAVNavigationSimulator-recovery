@@ -39,7 +39,15 @@ class PracticePage(PracticeHomeMixin, PracticeLayoutMixin, PracticeMethodsMixin,
 
     def _category_available(self, kt):
         return (kt is None or any(q.knowledge_type == kt for q in self._qs)
-                or any(item['knowledge_type'] == kt.value for item in FIXED_QUESTIONS))
+                or any(item['knowledge_type'] == kt.value for item in FIXED_QUESTIONS)
+                or (kt == KnowledgeType.WAYPOINT and any(item['id'] == 'fixed_037' for item in FIXED_QUESTIONS)))
+
+    def _filter_questions(self):
+        if (self._filter_kt == KnowledgeType.WAYPOINT
+                and not any(item['knowledge_type'] == KnowledgeType.WAYPOINT.value for item in FIXED_QUESTIONS)):
+            self._qs = [Question.from_dict(item) for item in FIXED_QUESTIONS if item['id'] == 'fixed_037']
+        else:
+            super()._filter_questions()
 
     def _next_question(self):
         self._review_id = None
