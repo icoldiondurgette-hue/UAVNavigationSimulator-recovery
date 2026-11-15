@@ -15,6 +15,7 @@ def test_chapter_content_matches_release(tmp_path):
     code = '''
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication,QLabel,QPushButton,QFrame
+from html import unescape
 from ui.education_page import EducationPage as Recovered
 import importlib.machinery, importlib.util, sys
 name='ui._original_education_page';loader=importlib.machinery.SourcelessFileLoader(name,'ui/education_page.pyc')
@@ -31,7 +32,7 @@ def exercise(cls):
         cards=[]
         for j in range(p.card_layout.count()):
             w=p.card_layout.itemAt(j).widget()
-            if w: cards.append((w.styleSheet(),[(x.text(),x.styleSheet(),x.wordWrap()) for x in w.findChildren(QLabel)]))
+            if w: cards.append((w.styleSheet(),[(unescape(x.text()),x.styleSheet(),x.wordWrap()) for x in w.findChildren(QLabel)]))
         out.append((p._current_chapter_id,p.graphics_stack.currentIndex(),p.lbl_demo_context.text(),p.lbl_demo_result.text(),cards))
         p.btn_open_experiments.click()
     return out,len(signals)

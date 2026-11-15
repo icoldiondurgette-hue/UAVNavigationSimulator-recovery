@@ -4,6 +4,7 @@ Not connected until the complete teaching page is reconstructed.
 """
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QTreeWidgetItem, QVBoxLayout
+from html import escape
 from education.lessons import get_all_chapters, get_chapter
 
 CARD_DEF = 'background:#17172f; border:1px solid #30305a; border-left:3px solid #5c91d6; padding:10px; margin:3px 0;'
@@ -88,10 +89,11 @@ class EducationContentMixin:
         label = QLabel(f"<b style='color:#d8dcef;'>{title}</b><br><span style='color:#7e84a8;font-size:11px;'>{description}</span>")
         layout.addWidget(label)
         for section_title, content in entries:
-            body = content.replace(chr(10), '<br>')
+            safe_content = escape(content)
+            body = safe_content.replace(chr(10), '<br>')
             if preformatted:
-                body = f"<pre style='color:#e6f2e7;background:#0d0d20;padding:10px;font-size:14px;line-height:150%;'>{content}</pre>"
-            layout.addWidget(self._make_card(f"<b style='color:#d2d9ec;'>{section_title}</b><br><span style='color:#c4c8d8;'>{body}</span>", style))
+                body = f"<pre style='color:#e6f2e7;background:#0d0d20;padding:10px;font-size:14px;line-height:150%;'>{safe_content}</pre>"
+            layout.addWidget(self._make_card(f"<b style='color:#d2d9ec;'>{escape(section_title)}</b><br><span style='color:#c4c8d8;'>{body}</span>", style))
         self.card_layout.addWidget(group)
 
     def _make_card(self, html: str, style: str) -> QFrame:

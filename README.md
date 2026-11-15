@@ -22,7 +22,7 @@
 
 ## 运行与验证
 
-本机生成的恢复版位于 `dist_recovery/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。该版本目前仍依赖随包提供的主窗口编译文件；“多航点”专项暂无题目，界面会给出提示。
+本机最新验收包位于 `dist_recovery_checked/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。原 `dist_recovery/` 包保留未覆盖。该版本目前仍依赖随包提供的主窗口编译文件；“多航点”专项暂无题目，界面会给出提示。
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
 
