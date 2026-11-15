@@ -28,6 +28,21 @@ class MainWindow(_release.MainWindow):
         self._practice_page.start_wrong_review(row_id, question_data)
         self._switch_page(3)
 
+    def _on_move_up(self, waypoint_id):
+        waypoint = self._find_waypoint(waypoint_id)
+        if waypoint is not None and self._find_waypoint_index(waypoint_id) > 0:
+            super()._on_move_up(waypoint_id)
+            self._rebuild_scene()
+            self._on_waypoint_selected(waypoint.id)
+
+    def _on_move_down(self, waypoint_id):
+        waypoint = self._find_waypoint(waypoint_id)
+        index = self._find_waypoint_index(waypoint_id)
+        if waypoint is not None and 0 <= index < len(self._mission) - 1:
+            super()._on_move_down(waypoint_id)
+            self._rebuild_scene()
+            self._on_waypoint_selected(waypoint.id)
+
     def _on_save_mission(self):
         if self._current_file:
             self._save_to_file(self._current_file)

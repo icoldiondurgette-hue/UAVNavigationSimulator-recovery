@@ -14,10 +14,10 @@ def test_main_waypoint_controls_match_release(tmp_path):
                PYTHONIOENCODING='utf-8',QT_QPA_PLATFORM='offscreen')
     code='''
 from PySide6.QtWidgets import QApplication
-from ui.main_window import MainWindow
+from ui.main_window import _release
 from ui.main_waypoints import MainWaypointsMixin
 app=QApplication([])
-class Recovered(MainWaypointsMixin,MainWindow): pass
+class Recovered(MainWaypointsMixin,_release.MainWindow): pass
 def exercise(cls):
     w=cls();out=[]
     def snap():
@@ -30,7 +30,7 @@ def exercise(cls):
     out.append((w._find_waypoint(2).id,w._find_waypoint_index(2),w._find_waypoint(999),w._find_waypoint_index(999)))
     w._on_delete_waypoint(1);out.append(snap());w._on_undo();out.append(snap());w._on_redo();out.append(snap())
     w.close();return out
-assert exercise(Recovered)==exercise(MainWindow)
+assert exercise(Recovered)==exercise(_release.MainWindow)
 '''
     result=subprocess.run([sys.executable,'-c',code],cwd=RUNTIME,env=env,capture_output=True,text=True,encoding='utf-8',timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr

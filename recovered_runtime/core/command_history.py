@@ -45,15 +45,22 @@ class AddWaypointCommand(Command):
         self._on_remove = on_remove
  
     def execute(self):
+        existing_ids = {wp.id for wp in self._mission.waypoints}
+        if self._waypoint.id in existing_ids:
+            self._waypoint.id = max(existing_ids, default=-1) + 1
         self._mission.add_waypoint(self._waypoint)
         self._inserted_index = len(self._mission.waypoints) - 1
         if self._on_add:
             self._on_add(self._waypoint)
  
     def undo(self):
-        self._mission.remove_waypoint(self._inserted_index)
-        if self._on_remove:
-            self._on_remove(self._waypoint.id)
+        index = next((i for i, wp in enumerate(self._mission.waypoints)
+                      if wp is self._waypoint), -1)
+        if index >= 0:
+            waypoint_id = self._waypoint.id
+            self._mission.remove_waypoint(index)
+            if self._on_remove:
+                self._on_remove(waypoint_id)
  
     def description(self):
         return f"添加航点 {self._waypoint.label or self._waypoint.id}"
