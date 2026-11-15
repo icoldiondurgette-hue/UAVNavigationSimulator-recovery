@@ -169,10 +169,11 @@ def _question_key(q: Any) -> str:
 def save_wrong_question(q: Any, user_answer: Any):
     key = _question_key(q)
     conn = get_connection()
-    existing = conn.execute('SELECT id, wrong_count FROM wrong_questions WHERE question_key=? AND mastered=0', (key,)).fetchone()
+    existing = conn.execute('SELECT id, wrong_count FROM wrong_questions WHERE question_key=?', (key,)).fetchone()
     if existing:
-        conn.execute('UPDATE wrong_questions SET wrong_count=?, last_wrong_time=? WHERE id=?',
-                     (existing['wrong_count'] + 1, datetime.now().isoformat(), existing['id']))
+        conn.execute('''UPDATE wrong_questions SET wrong_count=?, last_wrong_time=?,
+                     user_answer=?, mastered=0 WHERE id=?''',
+                     (existing['wrong_count'] + 1, datetime.now().isoformat(), str(user_answer), existing['id']))
     else:
         conn.execute('''INSERT INTO wrong_questions (question_key, question_data, user_answer, correct_answer, explanation, knowledge_type, difficulty, wrong_count, last_wrong_time)
             VALUES (?,?,?,?,?,?,?,1,?)''', (key, json.dumps(q.to_dict(), ensure_ascii=False), str(user_answer),

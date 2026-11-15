@@ -20,6 +20,14 @@ for _key, _value in vars(_release).items():
 
 
 class MainWindow(_release.MainWindow):
+    def __init__(self):
+        super().__init__()
+        self._wrong_book_page.retry_requested.connect(self._start_wrong_review)
+
+    def _start_wrong_review(self, row_id, question_data):
+        self._practice_page.start_wrong_review(row_id, question_data)
+        self._switch_page(3)
+
     def _on_save_mission(self):
         if self._current_file:
             self._save_to_file(self._current_file)

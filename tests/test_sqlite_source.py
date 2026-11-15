@@ -40,7 +40,11 @@ db.mark_mastered(wrong[0]['id'])
 out['after_mastered'] = db.get_wrong_count()
 def clean(value):
     if isinstance(value, dict):
-        return {k: clean(v) for k, v in value.items() if k not in ('timestamp', 'created_at', 'last_wrong_time')}
+        # Recovered version deliberately stores the latest wrong answer; the
+        # release retained the first. Dedicated tests cover the new behavior.
+        ignored = ('timestamp', 'created_at', 'last_wrong_time')
+        return {k: clean(v) for k, v in value.items()
+                if k not in ignored and not (k == 'user_answer' and 'wrong_count' in value)}
     if isinstance(value, list):
         return [clean(v) for v in value]
     return value

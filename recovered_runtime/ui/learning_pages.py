@@ -223,6 +223,8 @@ class ExamPage(QWidget):
 class WrongBookPage(QWidget):
     """错题本"""
 
+    retry_requested = Signal(int, object)
+
     def __init__(self):
         super().__init__()
         self.setStyleSheet(DARK)
@@ -259,7 +261,7 @@ class WrongBookPage(QWidget):
             self.table.setItem(i, 2, QTableWidgetItem(str(r["correct_answer"])))
             self.table.setItem(i, 3, QTableWidgetItem(str(r["wrong_count"])))
             btn = QPushButton("重新练习" if not r["mastered"] else "已掌握")
-            btn.clicked.connect(lambda checked, rid=r["id"]: self._mark(rid))
+            btn.clicked.connect(lambda checked, rid=r["id"], data=qd: self.retry_requested.emit(rid, data))
             self.table.setCellWidget(i, 4, btn)
 
     def _refresh(self):
