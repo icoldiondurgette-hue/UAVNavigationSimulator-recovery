@@ -181,7 +181,7 @@ class ExamPage(QWidget):
     def _save_current(self):
         q = self._exam.questions[self._exam.current_index]
         if q.question_type == QuestionType.NUMERIC:
-            ans = self.num_input.text().strip()
+            ans = self.num_input.text().strip() or None
         else:
             for rb in self.opts:
                 if rb.isChecked() and rb.isVisible():

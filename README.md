@@ -22,7 +22,7 @@
 
 ## 运行与验证
 
-本机最近一次验收包位于 `dist_recovery_route/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该包仍依赖随包提供的主窗口编译文件。
+本机最近一次验收包位于同级目录 `../UAVNavigationSimulator_exam_checked/UAVNavigationSimulator_RECOVERY/`，双击其中的 `UAVNavigationSimulator_RECOVERY.exe` 启动。发送给其他人时应打包整个文件夹，不要只发送 EXE。之前的恢复包保留未覆盖。该包仍依赖随包提供的主窗口编译文件；考试完成后重新考试的入口尚待恢复。
 
 需要匹配的 Python 3.13、PySide6 和 NumPy。当前电脑可使用：
 
