@@ -14,9 +14,13 @@ def test_main_waypoint_controls_match_release(tmp_path):
                PYTHONIOENCODING='utf-8',QT_QPA_PLATFORM='offscreen')
     code='''
 from PySide6.QtWidgets import QApplication
-from ui.main_window import _release
+import importlib.machinery, importlib.util, sys
 from ui.main_waypoints import MainWaypointsMixin
 app=QApplication([])
+_name='ui._release_main_window_test'
+_loader=importlib.machinery.SourcelessFileLoader(_name,'ui/main_window.pyc')
+_spec=importlib.util.spec_from_loader(_name,_loader)
+_release=importlib.util.module_from_spec(_spec);sys.modules[_name]=_release;_loader.exec_module(_release)
 class Recovered(MainWaypointsMixin,_release.MainWindow): pass
 def exercise(cls):
     w=cls();out=[]

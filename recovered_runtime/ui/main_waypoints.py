@@ -1,7 +1,4 @@
-"""Main-window waypoint controls reconstructed from release bytecode.
-
-This mixin is isolated until the complete main window is reconstructed.
-"""
+"""Main-window waypoint controls mixin."""
 from core.command_history import AddWaypointCommand, DeleteWaypointCommand
 from core.coordinate import Waypoint, WaypointType
 from .waypoint_item import WaypointItem

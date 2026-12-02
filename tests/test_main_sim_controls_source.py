@@ -14,10 +14,13 @@ def test_simulation_controls_match_release(tmp_path):
                PYTHONIOENCODING='utf-8',QT_QPA_PLATFORM='offscreen')
     code='''
 from PySide6.QtWidgets import QApplication
+import importlib.machinery, importlib.util, sys
 from ui.main_window import MainWindow
-from ui.main_sim_controls import MainSimulationControlsMixin
 app=QApplication([])
-class Recovered(MainSimulationControlsMixin,MainWindow): pass
+_name='ui._release_main_window_test'
+_loader=importlib.machinery.SourcelessFileLoader(_name,'ui/main_window.pyc')
+_spec=importlib.util.spec_from_loader(_name,_loader)
+_release=importlib.util.module_from_spec(_spec);sys.modules[_name]=_release;_loader.exec_module(_release)
 def exercise(cls):
     w=cls();out=[]
     for e,n in [(0,0),(0,100),(100,100)]:w._on_waypoint_add_requested(e,n)
@@ -32,7 +35,7 @@ def exercise(cls):
         w._on_resume_sim();out.append(snap());w._on_reset_sim();out.append(snap())
     w._on_speed_changed(4);w._on_wind_changed(180,3);out.append((w._sim_speed,w._wind_direction,w._wind_speed))
     w.close();return out
-assert exercise(Recovered)==exercise(MainWindow)
+assert exercise(MainWindow)==exercise(_release.MainWindow)
 '''
     result=subprocess.run([sys.executable,'-c',code],cwd=RUNTIME,env=env,capture_output=True,text=True,encoding='utf-8',timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr
