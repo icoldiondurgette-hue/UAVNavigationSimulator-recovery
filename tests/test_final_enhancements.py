@@ -121,3 +121,54 @@ for label, fn in [
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_clear_mission_button_clears_all_waypoints(tmp_path):
+    env = os.environ.copy()
+    env.update(
+        QT_QPA_PLATFORM='offscreen',
+        APPDATA=str(tmp_path),
+        LOCALAPPDATA=str(tmp_path),
+        PYTHONPATH=str(RUNTIME),
+        PYTHONIOENCODING='utf-8',
+    )
+    code = """
+from PySide6.QtWidgets import QApplication, QMessageBox
+from ui.main_window import MainWindow
+
+app = QApplication([])
+w = MainWindow()
+w.show()
+for e, n in [(0, 0), (100, 120), (200, 60)]:
+    w._on_waypoint_add_requested(e, n)
+assert len(w._mission.waypoints) == 3
+assert w.sidebar.waypoint_list.list_widget.count() == 3
+
+# Clicking No preserves waypoints
+QMessageBox.question = lambda *a, **k: QMessageBox.No
+w.sidebar.waypoint_list.btn_clear.click()
+app.processEvents()
+assert len(w._mission.waypoints) == 3
+
+# Clicking Yes clears mission, list, scene items, routes, and resets next id
+QMessageBox.question = lambda *a, **k: QMessageBox.Yes
+w.sidebar.waypoint_list.btn_clear.click()
+app.processEvents()
+assert len(w._mission.waypoints) == 0
+assert w.sidebar.waypoint_list.list_widget.count() == 0
+assert len(w.map_scene.get_all_waypoint_items()) == 0
+assert len(w.map_scene._route_lines) == 0
+assert w._next_wp_id == 0
+w.close()
+"""
+    result = subprocess.run(
+        [sys.executable, '-c', code],
+        cwd=RUNTIME,
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding='utf-8',
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

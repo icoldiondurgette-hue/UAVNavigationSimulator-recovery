@@ -115,6 +115,7 @@ class WaypointListPanel(QWidget):
     item_delete = Signal(int)         # 删除航点 ID
     item_move_up = Signal(int)        # 上移航点 ID
     item_move_down = Signal(int)      # 下移航点 ID
+    clear_requested = Signal()        # 清空全部航点请求
  
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -411,6 +412,7 @@ class SidebarWidget(QWidget):
  
         # 航点列表
         self.waypoint_list = WaypointListPanel()
+        self.waypoint_list.clear_requested.connect(self.clear_requested.emit)
         body_layout.addWidget(self.waypoint_list)
  
         # 属性面板
