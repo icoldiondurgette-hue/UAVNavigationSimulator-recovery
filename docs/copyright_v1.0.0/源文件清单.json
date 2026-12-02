@@ -1,0 +1,386 @@
+[
+  {
+    "path": "recovered_runtime/algorithms/distance.py",
+    "sha256": "9a6dbfcfea7a6f301a8afb039893713b38ebfb074bb7088d992619f58a6a7e36",
+    "encoding": "utf-8-sig",
+    "lines": 76,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/algorithms/heading.py",
+    "sha256": "8bc47bd80d3741cecc1e49db6172b4b97e3c14a37606af702f4127f9f090310e",
+    "encoding": "utf-8-sig",
+    "lines": 126,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/algorithms/trajectory.py",
+    "sha256": "a003637174dbf0c209e45d45801b9db46364337e547e3541a7a1e0f2368776f2",
+    "encoding": "utf-8-sig",
+    "lines": 223,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/algorithms/wind.py",
+    "sha256": "282815b6f661654acf7237b9443a6513e5165a8597d5f885278f21f19946dfa9",
+    "encoding": "utf-8-sig",
+    "lines": 231,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/core/command_history.py",
+    "sha256": "af569de52ba385f76f5fa9cfc7875fd3002a9377852ffe3682e00d9e59362ec4",
+    "encoding": "utf-8-sig",
+    "lines": 230,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/core/coordinate.py",
+    "sha256": "becf4df8c5b10594597b259a661fd54ef409b5a73ee611a846434f8fc0caaf8f",
+    "encoding": "utf-8-sig",
+    "lines": 84,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/core/mission.py",
+    "sha256": "036870ca26c4197d650bfb10b6861e7b758425dd5588658e53d3686071b4ad13",
+    "encoding": "utf-8-sig",
+    "lines": 142,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/core/transform.py",
+    "sha256": "26c8941bd292b6a4a0301ded2dfaaf00c26de5896242f8e8b1dc31ecec8fff23",
+    "encoding": "utf-8-sig",
+    "lines": 17,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/database/sqlite_manager.py",
+    "sha256": "42e730735981c19633095ddeb9ad8e6b39454341e13aaef753e17540ae9ea43d",
+    "encoding": "utf-8-sig",
+    "lines": 220,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/exam.py",
+    "sha256": "53264ccad2cdd12293da1239443e0cd22751f5fe4411eea86e7438f77a4def20",
+    "encoding": "utf-8-sig",
+    "lines": 126,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/experiment_runner.py",
+    "sha256": "e23ea87a85d6a7fb7630bc5f477bcc5c93cb259db015c5177f0166a3c9d5186e",
+    "encoding": "utf-8-sig",
+    "lines": 81,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/experiments.py",
+    "sha256": "45802bd29c6f64a71f7345150ed12844ce8e5917a22d693e12885d58b0c99708",
+    "encoding": "utf-8-sig",
+    "lines": 65,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/lesson_content.py",
+    "sha256": "4327ac7c31bceb52e1001c374a3d9a9bbb94f6f8617e3cf49d817995c50df5c0",
+    "encoding": "utf-8-sig",
+    "lines": 43,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/lessons.py",
+    "sha256": "1e8fe51265223e0a56bc53aaef051b04d48bcd15e422b67a0bf8a29d2cb96e32",
+    "encoding": "utf-8-sig",
+    "lines": 43,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/question_bank_data.py",
+    "sha256": "1bc0d37db1be36d692b5c0a738c51558c6c39a3736391e479fe09b6908280f95",
+    "encoding": "utf-8-sig",
+    "lines": 602,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/question_generator.py",
+    "sha256": "580a3c29e5aec56730dd1f4d6a72635c00186356ed47348d6d4c59f740518ed7",
+    "encoding": "utf-8-sig",
+    "lines": 113,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/questions.py",
+    "sha256": "a3ee1f9bdadec35967db26cd1384034cbae7fdfa8c4319d248469b3a4ab363ab",
+    "encoding": "utf-8-sig",
+    "lines": 67,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/education/teaching_utils.py",
+    "sha256": "c0ff35cd448fc00b1001dd2bec6914b5c22676baebedc53dd571f6b4fd68dc8e",
+    "encoding": "utf-8-sig",
+    "lines": 73,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/simulation/aircraft.py",
+    "sha256": "4174534a638cfe66be05fada523b0fc75d6d3d2032d3241c0104bc8221006709",
+    "encoding": "utf-8-sig",
+    "lines": 89,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/simulation/flight_mode.py",
+    "sha256": "b6a52a9b2469733c5be9d324530d04c17e372671e2031e1828f57ea5df7ea8d4",
+    "encoding": "utf-8-sig",
+    "lines": 29,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/simulation/simulator.py",
+    "sha256": "c8bb0b62a4bf07cf3ec436c462ca30d8e8e11076c24fdeca3bd784cef7ea9e71",
+    "encoding": "utf-8-sig",
+    "lines": 234,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/simulation/vector.py",
+    "sha256": "3ff401bee09f3ffe16ede1829f6495998e958c400634f06a02928f4a7158a625",
+    "encoding": "utf-8-sig",
+    "lines": 86,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/aircraft_item.py",
+    "sha256": "9892362d97e0244f90555b81813add70bc190d45ab85f5d836c65c2cbadb04a8",
+    "encoding": "utf-8-sig",
+    "lines": 79,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/education_content.py",
+    "sha256": "f2a60edc2f3706f7f9e6f63b4696b07e583219a841a98e8a7da7dd25a0b2ec7c",
+    "encoding": "utf-8-sig",
+    "lines": 105,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/education_demo.py",
+    "sha256": "7a0e5fd171e5bc6de554db0ff29c2e4f51a73c3d3778dc5a7016ab91ed9a498b",
+    "encoding": "utf-8-sig",
+    "lines": 49,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/education_page.py",
+    "sha256": "7df7306bd829ce8391b81d0e2b050a03f67c418b184df27ce8e880022f14c6ec",
+    "encoding": "utf-8-sig",
+    "lines": 135,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/experiment_card.py",
+    "sha256": "4f687564074d695806dfccd9e3b50712bcf70dedb51a8fac58e30279f5bf9b58",
+    "encoding": "utf-8-sig",
+    "lines": 64,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/experiment_steps.py",
+    "sha256": "01244f30a34fa67fe016d8509c21bcaaed7acca22ae8f2b864326348983e21f5",
+    "encoding": "utf-8-sig",
+    "lines": 70,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/experiments_page.py",
+    "sha256": "2d022993b008688ac45989db770209c1d7c34a5a8f2c7b5c77e1e77949842951",
+    "encoding": "utf-8-sig",
+    "lines": 135,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/learning_pages.py",
+    "sha256": "2ae584b6340d89971fbb8869787af3114dea6e8ecaf4549369f76196e490dc39",
+    "encoding": "utf-8-sig",
+    "lines": 421,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/main_sim_controls.py",
+    "sha256": "b27712f6be16061b0f7697e075df7b66a4a9487b0b65a7afe9a8d2a35f8ff9bd",
+    "encoding": "utf-8-sig",
+    "lines": 66,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/main_sim_tick.py",
+    "sha256": "304550503ddff6f5f1aa1e34781cd474d50fb8aef3e760dd1171c31088f03e40",
+    "encoding": "utf-8-sig",
+    "lines": 30,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/main_waypoint_edit.py",
+    "sha256": "3c77037e05e135016213f39ea36a9d7c2d45ab7e4bec79f2d8715d1c3a3541b7",
+    "encoding": "utf-8-sig",
+    "lines": 58,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/main_waypoints.py",
+    "sha256": "ea1cc201248ab3d1e1719337cfedac5631158242b589260af60366fa98dc311e",
+    "encoding": "utf-8-sig",
+    "lines": 89,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/main_window.py",
+    "sha256": "3781fd4c48ca003a082cb77315b58a32593e589b7acd3547791ee9a4bc718a49",
+    "encoding": "utf-8-sig",
+    "lines": 608,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/map_scene.py",
+    "sha256": "196a29de933c68be9af70c60d4a33b6db68a9e5b4f922fef4f09bc7b70e5e97f",
+    "encoding": "utf-8-sig",
+    "lines": 158,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/map_scene_routes.py",
+    "sha256": "e285821aa4d9c040624504a272ddfca14e151f9ba52b27ebd616d337fada2461",
+    "encoding": "utf-8-sig",
+    "lines": 71,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/map_scene_tracks.py",
+    "sha256": "029ba47a3397d290787469399a08229fb5ab6d6709fc559527a8bf63403f0c06",
+    "encoding": "utf-8-sig",
+    "lines": 87,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/map_view.py",
+    "sha256": "e507a575304036ee9d4211c7a1ba4bf1f786d6b762149f0312de14a58762c35f",
+    "encoding": "utf-8-sig",
+    "lines": 90,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/practice_home.py",
+    "sha256": "167526762e8be1d561ee20e271943a08db37b95a5f2105eccdc47a9eab077235",
+    "encoding": "utf-8-sig",
+    "lines": 32,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/practice_layout.py",
+    "sha256": "4d94992f77e80a918856132cc315ff5414febd82b3f6cbfe3627fbc8d716a56a",
+    "encoding": "utf-8-sig",
+    "lines": 176,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/practice_methods.py",
+    "sha256": "135437ee9dcebace6d95c1d59c13b1d9ddac60e86bfd96512c0abb61234a33c2",
+    "encoding": "utf-8-sig",
+    "lines": 129,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/quiz_pages.py",
+    "sha256": "98fdecf068ba383799e103833027e21a4383e7f2dfe0dbbe42876de4c0ab961b",
+    "encoding": "utf-8-sig",
+    "lines": 104,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/teaching_graphics.py",
+    "sha256": "3ad05b80c12ee4c52f5442bcf5d4858eb1bfd86c8e1ae85ce44f3dff571d4d4e",
+    "encoding": "utf-8-sig",
+    "lines": 389,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/waypoint_item.py",
+    "sha256": "27d36889ceae821dced340664a971053a868b07948c179652285dade8b0d7d49",
+    "encoding": "utf-8-sig",
+    "lines": 195,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/ui/widgets.py",
+    "sha256": "8e62dcf9644bc31114ba95453573432d8d7c6d27e1db55ae4cf5c4cac77b0ff9",
+    "encoding": "utf-8-sig",
+    "lines": 722,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovered_runtime/utils/resource_path.py",
+    "sha256": "c48d884efa77638cfbb2263147e6407b652aef488d3ce3307c308c79784e3efa",
+    "encoding": "utf-8-sig",
+    "lines": 106,
+    "markers": [],
+    "ownership": "需要人工确认"
+  },
+  {
+    "path": "recovery_launcher.py",
+    "sha256": "42b8dfc5d8174ef9639c4e63c9d8dda4e1be30ecb3d37e378b1acbec9a2f1c03",
+    "encoding": "utf-8-sig",
+    "lines": 30,
+    "markers": [],
+    "ownership": "需要人工确认"
+  }
+]

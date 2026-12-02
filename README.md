@@ -1,5 +1,14 @@
 # 无人机地面站航向与航迹教学仿真系统 — 恢复工作区
 
+## 2026-12-02 V1.0.0 最终化升级（纯源码运行与软著申请材料）
+
+- **主窗口纯源码化**：`recovered_runtime/ui/main_window.py` 已重写为纯 Python 源码并正式接入 `main_waypoints.py`、`main_waypoint_edit.py`、`main_sim_controls.py`、`main_sim_tick.py` 四个 Mixin，同时补齐 7 个子包 `__init__.py`，运行时不再依赖 `main_window.pyc`。
+- **数据库与教学功能增强**：`database/sqlite_manager.py` 全部读写入口统一使用 `contextlib.closing` 与写入异常回滚保护；`education/question_bank_data.py` 新增 6 道独立“多航点”专项题（固定题库增至 50 题）；新增「导出仿真轨迹 CSV」与「导出学习记录 CSV」。
+- **测试验证**：全量回归测试 **69 passed, 2 skipped**（仅 2 项外部便携包检查按预期跳过）。
+- **软著申请材料**：完整 V1.0.0 文档鉴别材料（19 页 A4 DOCX/PDF/Markdown + 16 张高清真实运行截图）及独立审计通过的 60 页 V1.0.0 源程序鉴别材料（48 个应用 `.py` 文件、7,198 行）已归档于 `docs/copyright_v1.0.0/`。
+
+---
+
 本仓库是恢复工作区，并非原始 V1.0.0 源码仓库。它保存历史软著源程序材料提取的 21 个文件或片段，以及从原 Portable 发布包提取的 Python 3.13 编译模块。
 
 `recovered_fragments/_manifest.txt` 记录每个片段的原文件和行号范围。`education/experiments.py` 末尾缺失，`ui/quiz_pages.py` 从原文件第 272 行开始；这两个源码片段不能单独编译。主界面、数据库、课程、题库的完整源码及原测试、构建配置尚未恢复。
