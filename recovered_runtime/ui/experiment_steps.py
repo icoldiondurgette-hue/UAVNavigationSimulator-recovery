@@ -1,7 +1,4 @@
-"""Experiment step controller reconstructed from released bytecode.
-
-Not yet wired into the application while the page is being reconstructed.
-"""
+"""Experiment step controller reconstructed from released bytecode."""
 from education.experiments import get_experiment
 from education.experiment_runner import load_experiment_by_id
 from education.teaching_utils import analyze_experiment_result

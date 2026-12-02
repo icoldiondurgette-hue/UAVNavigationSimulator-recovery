@@ -1,7 +1,4 @@
-"""Teaching interaction methods reconstructed from the released bytecode.
-
-Not wired into the page until the remaining layout is reconstructed.
-"""
+"""Teaching interaction methods reconstructed from the released bytecode."""
 from education.teaching_utils import compute_heading_demo, compute_wind_demo
 
 

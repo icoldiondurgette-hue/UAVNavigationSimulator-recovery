@@ -1,7 +1,4 @@
-"""Waypoint and route methods reconstructed from the release bytecode.
-
-This mixin remains isolated until the full scene is reconstructed.
-"""
+"""Waypoint and route methods reconstructed from the release bytecode."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QPen
 from PySide6.QtWidgets import QGraphicsLineItem, QGraphicsTextItem

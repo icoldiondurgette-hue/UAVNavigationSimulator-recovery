@@ -7,6 +7,7 @@ import json
 import os
 import sqlite3
 import sys
+from contextlib import closing
 from datetime import datetime
 from typing import Any, List
 
@@ -102,14 +103,13 @@ def _safe_db(op, desc='DB operation'):
 
 def save_practice(q: Any, user_answer: Any, is_correct: bool, duration: float = 0):
     def do():
-        conn = get_connection()
-        conn.execute('''INSERT INTO practice_records
-            (timestamp, question_id, question_type, knowledge_type, difficulty, is_correct, user_answer, correct_answer, duration)
-            VALUES (?,?,?,?,?,?,?,?,?)''',
-                     (datetime.now().isoformat(), q.id, q.question_type.value, q.knowledge_type.value,
-                      q.difficulty, int(is_correct), str(user_answer), str(q.correct_answer), duration))
-        conn.commit()
-        conn.close()
+        with closing(get_connection()) as conn:
+            conn.execute('''INSERT INTO practice_records
+                (timestamp, question_id, question_type, knowledge_type, difficulty, is_correct, user_answer, correct_answer, duration)
+                VALUES (?,?,?,?,?,?,?,?,?)''',
+                         (datetime.now().isoformat(), q.id, q.question_type.value, q.knowledge_type.value,
+                          q.difficulty, int(is_correct), str(user_answer), str(q.correct_answer), duration))
+            conn.commit()
     _safe_db(do, 'save_practice')
 
 

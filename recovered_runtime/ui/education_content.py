@@ -1,7 +1,4 @@
-"""Chapter navigation reconstructed from the released bytecode.
-
-Not connected until the complete teaching page is reconstructed.
-"""
+"""Chapter navigation reconstructed from the released bytecode."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QTreeWidgetItem, QVBoxLayout
 from html import escape

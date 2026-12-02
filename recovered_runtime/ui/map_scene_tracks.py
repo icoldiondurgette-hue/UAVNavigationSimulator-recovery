@@ -1,8 +1,4 @@
-"""Track and velocity drawing reconstructed from the release bytecode.
-
-This mixin is tested against the original scene; it is not yet wired into the
-application while the remainder of MapScene is being reconstructed.
-"""
+"""Track and velocity drawing reconstructed from the release bytecode."""
 import math
 
 from PySide6.QtCore import QPointF, Qt
@@ -17,14 +13,7 @@ class SceneTracksMixin:
             return
         pen = QPen(self.PLANNED_TRACK_COLOR, 2.5, Qt.DashLine)
         pen.setCosmetic(True)
-        for i in range(len(points) - 1):
-            a = QPointF(points[i][0], -points[i][1])
-            b = QPointF(points[i + 1][0], -points[i + 1][1])
-            line = QGraphicsLineItem(a.x(), a.y(), b.x(), b.y())
-            line.setPen(pen)
-            line.setZValue(15)
-            self.addItem(line)
-            self._track_items.append(('planned', line))
+        self._draw_track_segments(points, 'planned', pen, 15)
 
     def draw_actual_track(self, points: list) -> None:
         self._clear_track_items('actual')
@@ -32,14 +21,17 @@ class SceneTracksMixin:
             return
         pen = QPen(self.ACTUAL_TRACK_COLOR, 2.0, Qt.SolidLine)
         pen.setCosmetic(True)
+        self._draw_track_segments(points, 'actual', pen, 16)
+
+    def _draw_track_segments(self, points: list, tag: str, pen: QPen, z_value: float) -> None:
         for i in range(len(points) - 1):
             a = QPointF(points[i][0], -points[i][1])
             b = QPointF(points[i + 1][0], -points[i + 1][1])
             line = QGraphicsLineItem(a.x(), a.y(), b.x(), b.y())
             line.setPen(pen)
-            line.setZValue(16)
+            line.setZValue(z_value)
             self.addItem(line)
-            self._track_items.append(('actual', line))
+            self._track_items.append((tag, line))
 
     def clear_all_tracks(self) -> None:
         for tag, item in self._track_items:
