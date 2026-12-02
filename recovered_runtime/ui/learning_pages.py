@@ -303,6 +303,9 @@ class LearningRecordsPage(QWidget):
         h = QHBoxLayout()
         h.addWidget(QLabel("📊 学习记录"))
         h.addStretch()
+        self.btn_export = QPushButton("导出CSV")
+        self.btn_export.clicked.connect(self._export_records_csv)
+        h.addWidget(self.btn_export)
         self.btn_refresh = QPushButton("刷新")
         self.btn_refresh.clicked.connect(self.refresh)
         h.addWidget(self.btn_refresh)
@@ -392,3 +395,27 @@ class LearningRecordsPage(QWidget):
     def _refresh(self):
         """Compatibility wrapper for existing internal callers."""
         self.refresh()
+
+    def _export_records_csv(self):
+        """导出学习与考试记录汇总 CSV。"""
+        import csv
+        from datetime import datetime
+        from PySide6.QtWidgets import QMessageBox
+        from utils.resource_path import get_user_file
+
+        try:
+            path = get_user_file(f'exports/learning_records_{datetime.now().strftime("%Y%m%d_%H%M%S")}.csv')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with open(path, 'w', newline='', encoding='utf-8-sig') as fh:
+                writer = csv.writer(fh)
+                writer.writerow(['时间', '类型', '题数', '正确率', '用时'])
+                for row in range(self.table.rowCount()):
+                    writer.writerow([
+                        self.table.item(row, col).text() if self.table.item(row, col) else ''
+                        for col in range(5)
+                    ])
+            QMessageBox.information(self, '导出', f'学习记录已保存到:\n{path}')
+            return path
+        except Exception as exc:
+            QMessageBox.critical(self, '导出失败', f'学习记录导出失败：{exc}')
+            return None

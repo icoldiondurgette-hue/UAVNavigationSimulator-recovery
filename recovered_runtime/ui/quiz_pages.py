@@ -38,7 +38,7 @@ class PracticePage(PracticeHomeMixin, PracticeLayoutMixin, PracticeMethodsMixin,
         self._refresh_learning_home()
 
     def _category_available(self, kt):
-        return (kt is None or any(q.knowledge_type == kt for q in self._qs)
+        return (kt is None
                 or any(item['knowledge_type'] == kt.value for item in FIXED_QUESTIONS)
                 or (kt == KnowledgeType.WAYPOINT and any(item['id'] == 'fixed_037' for item in FIXED_QUESTIONS)))
 

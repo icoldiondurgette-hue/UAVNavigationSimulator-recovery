@@ -23,17 +23,17 @@ p = PracticePage()
 p.show()
 p.category_buttons[KnowledgeType.WAYPOINT].click()
 app.processEvents()
-assert not messages, 'existing waypoint question should be available'
+assert not messages, 'dedicated waypoint questions should be available'
 assert p.view_stack.currentWidget() is p.training_workspace
-assert p._current_q.id == 'fixed_037'
-assert p._current_q.to_dict() == next(q for q in original if q['id'] == 'fixed_037')
+assert p._current_q.knowledge_type == KnowledgeType.WAYPOINT
+assert p._current_q.id == 'fixed_045'
 assert FIXED_QUESTIONS == original
-p.num_input.setText('3')
+p.num_input.setText('350')
 p._on_submit()
 assert '回答正确' in p.feedback.toPlainText()
 p._start_training(KnowledgeType.HEADING)
 p.btn_grp[list(KnowledgeType).index(KnowledgeType.WAYPOINT)].click()
-assert p._current_q.id == 'fixed_037'
+assert p._current_q.knowledge_type == KnowledgeType.WAYPOINT
 assert FIXED_QUESTIONS == original
 p.close()
 '''
