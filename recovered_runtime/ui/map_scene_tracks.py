@@ -1,4 +1,4 @@
-"""Track and velocity drawing reconstructed from the release bytecode."""
+"""地图场景实际航迹与速度矢量绘制模块。"""
 import math
 
 from PySide6.QtCore import QPointF, Qt

@@ -1,12 +1,10 @@
 """
 撤销/重做系统 —— Command 模式
- 
 支持操作：
     - 新增航点 (AddWaypoint)
     - 删除航点 (DeleteWaypoint)
     - 移动航点 (MoveWaypoint)
     - 修改坐标 (EditWaypointCoords)
- 
 快捷键：Ctrl+Z 撤销, Ctrl+Y 重做
 """
  

@@ -1,4 +1,4 @@
-"""Chapter navigation reconstructed from the released bytecode."""
+"""知识教学章节导航与课程卡片控制模块。"""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QTreeWidgetItem, QVBoxLayout
 from html import escape

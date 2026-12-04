@@ -1,6 +1,5 @@
 """
 教学实验定义 —— 8 个实验的完整数据
- 
 每个实验包含：ID、名称、难度、目标、知识点、参数、步骤。
 实验参数将通过 experiment_runner.py 加载到 Phase 4 Simulator。
 """

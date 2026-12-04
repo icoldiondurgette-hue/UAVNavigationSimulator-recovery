@@ -1,7 +1,4 @@
-"""SQLite learning records reconstructed from the released bytecode.
-
-This is not a verbatim recovery of the original source file.
-"""
+"""SQLite 学习记录、考试明细与错题本数据管理模块。"""
 import hashlib
 import json
 import os

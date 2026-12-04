@@ -1,4 +1,4 @@
-"""Simulation controls reconstructed from released main-window bytecode."""
+"""主窗口仿真控制与实验预设管理模块。"""
 from PySide6.QtWidgets import QMessageBox
 from simulation.flight_mode import FlightMode
 from simulation.simulator import Simulator

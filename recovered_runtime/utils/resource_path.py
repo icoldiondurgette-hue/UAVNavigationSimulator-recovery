@@ -1,11 +1,5 @@
 """
 应用资源路径、用户配置和运行日志。
-
-
-
-
-
-
 """
  
 import os, sys, json, logging

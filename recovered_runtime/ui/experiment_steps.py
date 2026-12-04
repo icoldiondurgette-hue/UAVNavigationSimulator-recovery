@@ -1,4 +1,4 @@
-"""Experiment step controller reconstructed from released bytecode."""
+"""教学实验分步执行与步骤控制模块。"""
 from education.experiments import get_experiment
 from education.experiment_runner import load_experiment_by_id
 from education.teaching_utils import analyze_experiment_result

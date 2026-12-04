@@ -1,7 +1,6 @@
 """
 无人机地面站航向与航迹教学仿真系统 V1.0.0
 UAV Heading and Trajectory Teaching Simulation System
- 
 主入口文件 —— 启动 GUI 桌面应用
 """
  

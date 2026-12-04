@@ -1,4 +1,4 @@
-"""Experiment page reconstructed from the released bytecode, not original source."""
+"""教学实验中心页面组件。"""
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QProgressBar,

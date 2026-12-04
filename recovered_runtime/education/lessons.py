@@ -1,9 +1,7 @@
 """
 教学章节数据结构
-
 定义 7 个知识章节的元数据（ID、标题、标签、描述等）。
 实际教学内容在 lesson_content.py 中。
-
 本文件从发布包字节码重建，不是原始源码的逐字副本。
 """
 from dataclasses import dataclass, field

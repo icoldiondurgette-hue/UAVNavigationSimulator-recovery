@@ -1,4 +1,4 @@
-"""Practice-home controls reconstructed from the released bytecode."""
+"""练习中心首页统计与专项切换模块。"""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel
 from database import sqlite_manager as db

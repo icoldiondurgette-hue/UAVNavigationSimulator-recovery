@@ -1,6 +1,5 @@
 """
 坐标转换模块 —— E/N 坐标 ↔ QGraphicsScene 场景坐标
- 
 从 ui/map_scene.py 提取，消除 simulation 层对 ui 层的依赖。
 """
  

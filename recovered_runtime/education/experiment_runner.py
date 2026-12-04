@@ -1,9 +1,5 @@
 """
 将教学实验参数转换为任务航线与仿真配置。
-
-
-
-
 """
  
 from typing import List, Dict, Any, Optional

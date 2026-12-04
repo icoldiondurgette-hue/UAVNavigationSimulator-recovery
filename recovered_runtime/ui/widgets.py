@@ -1,6 +1,5 @@
 """
 侧边栏与状态栏组件 Phase 3 版本
- 
 新增：
     - WaypointListPanel: 航点列表（可选中、拖拽排序、删除）
     - PropertyPanel: 属性面板（编辑 E/N 坐标和航点类型）

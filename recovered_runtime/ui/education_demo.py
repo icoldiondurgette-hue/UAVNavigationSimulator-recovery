@@ -1,4 +1,4 @@
-"""Teaching interaction methods reconstructed from the released bytecode."""
+"""知识教学交互演示控制模块。"""
 from education.teaching_utils import compute_heading_demo, compute_wind_demo
 
 

@@ -1,4 +1,4 @@
-"""Main-window simulation refresh reconstructed from release bytecode."""
+"""主窗口仿真定时推进与状态刷新模块。"""
 from .map_scene import en_to_scene
 
 

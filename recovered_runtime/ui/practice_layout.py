@@ -1,4 +1,4 @@
-"""Practice page layout reconstructed from released bytecode."""
+"""练习中心工作区界面布局模块。"""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (QButtonGroup, QFrame, QGridLayout, QHBoxLayout, QLabel,

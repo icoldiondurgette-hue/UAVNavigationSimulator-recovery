@@ -1,4 +1,4 @@
-"""Practice methods transcribed from the archived source fragment."""
+"""专项练习作答、提示与反馈控制模块。"""
 import time
 from PySide6.QtWidgets import QPushButton
 from education.questions import Question, QuestionType, KnowledgeType, KT_LABELS, FIXED_QUESTIONS

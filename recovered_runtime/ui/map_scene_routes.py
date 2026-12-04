@@ -1,4 +1,4 @@
-"""Waypoint and route methods reconstructed from the release bytecode."""
+"""地图场景航点与规划航线绘制模块。"""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QPen
 from PySide6.QtWidgets import QGraphicsLineItem, QGraphicsTextItem

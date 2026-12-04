@@ -1,4 +1,4 @@
-"""Exam and learning pages recovered from the archived source fragment."""
+"""模拟考试、错题本与学习记录页面组件。"""
 import json
 import time
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,

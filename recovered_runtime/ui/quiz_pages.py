@@ -1,4 +1,4 @@
-"""Learning and practice pages reconstructed from source fragments and release."""
+"""专项练习与错题复习页面入口模块。"""
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QStackedWidget, QVBoxLayout, QWidget
 from education.question_generator import QuestionGenerator

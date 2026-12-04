@@ -1,4 +1,4 @@
-"""Question generator reconstructed from the release, not original source."""
+"""参数化随机习题生成器模块。"""
 import random
 from typing import List
 

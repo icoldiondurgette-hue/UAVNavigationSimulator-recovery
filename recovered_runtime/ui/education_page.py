@@ -1,4 +1,4 @@
-"""Teaching page reconstructed from the released bytecode, not original source."""
+"""知识教学中心页面组件。"""
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (QDoubleSpinBox, QFormLayout, QFrame, QGroupBox, QHBoxLayout,

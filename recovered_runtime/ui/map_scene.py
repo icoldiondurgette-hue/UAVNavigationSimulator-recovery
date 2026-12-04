@@ -1,4 +1,4 @@
-"""Map scene reconstructed from release bytecode, not original source."""
+"""航迹仿真地图场景与图元管理模块。"""
 from PySide6.QtCore import QPointF, QRectF
 from PySide6.QtGui import QBrush, QColor, QFont, QPen, QPolygonF
 from PySide6.QtWidgets import QGraphicsScene, QGraphicsLineItem, QGraphicsTextItem, QGraphicsEllipseItem
